@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МатКөмекші — мұғалім көмекшісі</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="Негізгі мәзір">
+    <a class="logo" href="#home"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="10" fill="#2b50ff" stroke="#111" stroke-width="2"/><circle cx="27" cy="11" r="5" fill="#ffd21f" stroke="#111" stroke-width="2"/><path d="M7 25 L14 14 L21 25 Z" fill="#ff4b33" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>МатКөмекші</a>
+    <div class="links" id="links"><span class="ind" id="ind"></span>
+      <a href="#home">Басты бет</a><a href="#graph">Графиктер</a><a href="#formulas">Формулалар</a><a href="#guides">Нұсқаулықтар</a><a href="#plans">Сабақ жоспарлары</a><a href="#sheets">Үлестірме</a><a href="#about">Жоба туралы</a>
+    </div>
+    <button class="icob" id="openPal" aria-label="Іздеу (Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg></button>
+    <button class="icob" id="accb" aria-label="Қолжетімділік баптаулары" aria-expanded="false">Aa</button>
+    <button class="icob burger" id="burger" aria-label="Мәзірді ашу"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </nav>
+  <div class="card accp" id="accp" role="group" aria-label="Қолжетімділік">
+    <b style="display:block;margin-bottom:6px;font-family:Montserrat">Қолжетімділік (ЕБҚ)</b>
+    <label class="tg"><input type="checkbox" data-m="big"> Ірі шрифт</label>
+    <label class="tg"><input type="checkbox" data-m="spaced"> Кең аралық (дислексия)</label>
+    <label class="tg"><input type="checkbox" data-m="contrast"> Жоғары контраст</label>
+    <label class="tg"><input type="checkbox" data-m="calm"> Анимацияны өшіру</label>
+  </div>
+</header>
+<div class="drawer" id="drawer"><nav aria-label="Мобильді мәзір" id="dlinks">
+  <a href="#home">Басты бет</a><a href="#graph">Графиктер</a><a href="#formulas">Формулалар</a><a href="#guides">Нұсқаулықтар</a><a href="#plans">Сабақ жоспарлары</a><a href="#sheets">Үлестірме</a><a href="#about">Жоба туралы</a>
+</nav></div>
+
+<main>
+<!-- ================= HOME ================= -->
+<section data-page="home">
+  <div class="hero" id="hero"><div class="wrap hgrid">
+    <div>
+      <h1 class="st" style="--i:0">Математика мұғалімінің <span class="ul">цифрлық көмекшісі</span></h1>
+      <p class="lead st" style="--i:1">Интерактивті графиктер, есептегіші бар формулалар, қадамдап шешетін нұсқаулықтар, ЖИ дайындаған сабақ жоспарлары және бір басуда жасалатын үлестірме парақтар.</p>
+      <div class="st" style="--i:2;display:flex;flex-wrap:wrap;gap:12px"><a class="btn b" href="#graph">Графикті сынап көру →</a><a class="btn" href="#sheets">Үлестірме жасау</a></div>
+    </div>
+    <svg class="comp st" style="--i:1" viewBox="0 0 520 470" role="img" aria-label="Шеңбер, үшбұрыш, шаршы және парабола композициясы">
+      <g class="px" data-d="10"><g class="pul"><circle cx="300" cy="200" r="150" fill="#2b50ff" stroke="#111" stroke-width="4"/></g></g>
+      <g class="px" data-d="-16"><g class="flo"><polygon points="50,430 205,165 360,430" fill="#ff4b33" stroke="#111" stroke-width="4" stroke-linejoin="round" style="mix-blend-mode:multiply"/></g></g>
+      <g class="px" data-d="22"><g class="spin"><rect x="380" y="300" width="96" height="96" rx="8" fill="#fff" stroke="#111" stroke-width="4"/></g></g>
+      <g class="px" data-d="6"><path d="M40 60 H500 M270 10 V460" stroke="#111" stroke-width="3" opacity=".55"/><path class="draw" d="M80 40 Q270 560 470 40" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/></g>
+      <g class="px" data-d="-26"><g class="flo" style="animation-delay:-1.5s"><rect x="18" y="96" width="132" height="62" rx="12" fill="#fff" stroke="#111" stroke-width="4"/><text x="84" y="138" text-anchor="middle" font-family="Times New Roman,serif" font-size="32" font-style="italic" fill="#111">∫ f(x)dx</text></g></g>
+      <g class="px" data-d="30"><g class="flo" style="animation-delay:-3s"><rect x="392" y="96" width="92" height="66" rx="12" fill="#ffd21f" stroke="#111" stroke-width="4"/><text x="438" y="141" text-anchor="middle" font-family="Times New Roman,serif" font-size="36" fill="#111">π r²</text></g></g>
+      <g class="px" data-d="-12"><circle cx="270" cy="300" r="12" fill="#111"/><circle cx="160" cy="205" r="8" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="380" cy="205" r="8" fill="#fff" stroke="#111" stroke-width="3"/></g>
+    </svg>
+  </div></div>
+  <div class="tick" aria-hidden="true"><div id="tk"></div></div>
+  <div class="wrap sec">
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="wrap sec" style="padding-top:0">
+    <h2 class="h2 rv">Не істегіңіз келеді?</h2>
+    <div class="tiles" id="tiles"></div>
+  </div>
+  <div class="wrap sec">
+    <h2 class="h2 rv">Сабаққа үш қадамда дайындаласыз</h2>
+    <div class="how">
+      <div class="card lift rv"><b class="n" style="background:var(--yel);color:#111">1</b><h3>Тақырыпты таңдаңыз</h3><p class="lead" style="font-size:15px">Формула, нұсқаулық немесе сабақ жоспарын іздеу (Ctrl K) арқылы бірден табасыз.</p></div>
+      <div class="card lift rv"><b class="n" style="background:var(--blue);color:#fff">2</b><h3>Сыныпқа бейімдеңіз</h3><p class="lead" style="font-size:15px">Деңгейді, сабақ ұзақтығын, ЕБҚ бейімдеуін, өз сандарыңызды енгізіңіз.</p></div>
+      <div class="card lift rv"><b class="n" style="background:var(--red);color:#fff">3</b><h3>Сабаққа апарыңыз</h3><p class="lead" style="font-size:15px">Проекторда қадамдап көрсетіңіз, парақты Word-қа жүктеп, басып шығарыңыз.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GRAPH ================= -->
+<section data-page="graph" hidden>
+  <div class="banner bb"><div class="wrap">
+    <span class="crumb st">Интерактивті тақта</span>
+    <h1 class="st" style="--i:1">Функция графиктері</h1>
+    <p class="lead st" style="--i:2">Функцияны жазыңыз — график сызылып шығады. Курсорды немесе саусақты графикке апарсаңыз, жанама сызық пен туынды мәні көрінеді.</p>
+    <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><circle class="pul" cx="110" cy="100" r="70" fill="#ffd21f" stroke="#111" stroke-width="4"/><path class="draw" d="M10 160 Q100 -40 190 160" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>
+  </div></div>
+  <div class="wrap sec">
+    <div class="glay">
+      <div class="card board st" style="--i:2">
+        <div class="fig" id="fig"><canvas id="cv"></canvas>
+          <div class="readout" id="ro">Курсорды графикке апарыңыз</div>
+          <div class="zoom"><button class="icob" id="zin" aria-label="Үлкейту">+</button><button class="icob" id="zout" aria-label="Кішірейту">−</button><button class="icob" id="zre" aria-label="Бастапқы көрініс">⟲</button></div>
+        </div>
+      </div>
+      <div class="card side st" style="--i:3">
+        <div class="frow"><i style="background:var(--blue)"></i><span>y₁ =</span><input type="text" id="f0" value="a·sin(b·x) + c" aria-label="Бірінші функция"></div>
+        <div class="frow"><i style="background:var(--red)"></i><span>y₂ =</span><input type="text" id="f1" value="0.25x^2 − 3" aria-label="Екінші функция"></div>
+        <div class="frow"><i style="background:var(--teal)"></i><span>y₃ =</span><input type="text" id="f2" value="" placeholder="мысалы: 2x + 1" aria-label="Үшінші функция"></div>
+        <div><label>Дайын үлгілер (y₁)</label><div class="pres" id="presets" style="margin-top:6px"></div></div>
+        <div>
+          <div class="sl"><b>a</b><input type="range" id="pa" min="-5" max="5" step="0.1" value="2" aria-label="a параметрі"><output id="oa">2</output></div>
+          <div class="sl"><b>b</b><input type="range" id="pb" min="-5" max="5" step="0.1" value="1" aria-label="b параметрі"><output id="ob">1</output></div>
+          <div class="sl"><b>c</b><input type="range" id="pc" min="-5" max="5" step="0.1" value="0" aria-label="c параметрі"><output id="oc">0</output></div>
+        </div>
+        <button class="btn r" id="play">▶ a параметрін тербелту</button>
+        <p style="font-size:13px;color:var(--mute)">Жазуға болады: x^2, sqrt(x), sin, cos, tg, ln, log, abs, exp, π. Көбейту белгісін қалдыруға болады: 2x, 3(x+1).</p>
+      </div>
+    </div>
+    <div class="card vt rv"><h3 style="font-size:18px;margin-bottom:10px">Мәндер кестесі: y₁</h3><div class="scroll"><table id="vtab"></table></div><p style="font-size:13px;color:var(--mute);margin-top:8px">Кесте a, b, c өзгерген сайын жаңарады — оқушыларға «кесте → нүкте → график» байланысын көрсетуге ыңғайлы.</p></div>
+  </div>
+</section>
+
+<!-- ================= FORMULAS ================= -->
+<section data-page="formulas" hidden>
+  <div class="banner by"><div class="wrap">
+    <span class="crumb st">№3 тақырып · Электрондық анықтамалық</span>
+    <h1 class="st" style="--i:1">Формулалар анықтамалығы</h1>
+    <p class="lead st" style="--i:2">Әр формуланың астында шағын есептегіш бар: мәнді өзгертсеңіз, нәтиже бірден есептеледі. Формуланы көшіріп, слайдқа немесе Word-қа қоюға болады.</p>
+    <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><rect class="spin" x="40" y="40" width="120" height="120" rx="10" fill="#2b50ff" stroke="#111" stroke-width="4"/><text x="100" y="118" text-anchor="middle" font-family="Times New Roman,serif" font-size="56" fill="#fff">√x</text></svg>
+  </div></div>
+  <div class="wrap sec">
+    <div class="ftools st" style="--i:2"><div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" id="fq" placeholder="Пифагор, интеграл, прогрессия…" aria-label="Формула іздеу"></div><div id="fcats" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+    <div class="fgrid" id="fgrid"></div>
+  </div>
+</section>
+
+<!-- ================= GUIDES ================= -->
+<section data-page="guides" hidden>
+  <div class="banner br"><div class="wrap">
+    <span class="crumb st">№9 тақырып · Цифрлық нұсқаулық</span>
+    <h1 class="st" style="--i:1">Есеп шығару нұсқаулықтары</h1>
+    <p class="lead st" style="--i:2">Өз сандарыңызды енгізіңіз — шешім тақтадағыдай қадам-қадаммен ашылады. «Сыныпқа көрсету» режимінде әр қадам батырма басқанда ғана шығады.</p>
+    <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><polygon class="flo" points="20,180 100,30 180,180" fill="#ffd21f" stroke="#111" stroke-width="4" stroke-linejoin="round"/><circle class="pul" cx="100" cy="135" r="26" fill="#fff" stroke="#111" stroke-width="4"/></svg>
+  </div></div>
+  <div class="wrap sec">
+    <div class="gtabs st" style="--i:2" id="gtabs" role="tablist"></div>
+    <div class="card gpanel st" style="--i:3" id="gpanel"></div>
+    <h2 class="h2 rv" style="margin-top:48px">Есеп шығарудың 4 кезеңі (Д. Пойа)</h2>
+    <div class="polya" id="polya"></div>
+  </div>
+</section>
+
+<!-- ================= PLANS ================= -->
+<section data-page="plans" hidden>
+  <div class="banner bb"><div class="wrap">
+    <span class="crumb st">№14 тақырып · ЖИ көмегімен</span>
+    <h1 class="st" style="--i:1">Сабақ жоспарлары</h1>
+    <p class="lead st" style="--i:2">5–11 сыныптарға арналған қысқа мерзімді жоспарлар. Сабақ ұзақтығын, ЕБҚ бейімдеуін таңдаңыз, мәтінді көшіріңіз немесе Word-қа жүктеңіз.</p>
+    <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><rect class="flo" x="40" y="30" width="120" height="150" rx="10" fill="#fff" stroke="#111" stroke-width="4"/><path d="M62 70h76M62 98h76M62 126h50" stroke="#111" stroke-width="6" stroke-linecap="round"/><circle class="pul" cx="150" cy="160" r="24" fill="#ff4b33" stroke="#111" stroke-width="4"/></svg>
+  </div></div>
+  <div class="wrap sec">
+    <div class="two">
+      <div class="card form st" style="--i:2">
+        <div><label for="pg">Сынып және тақырып</label><select id="pg" style="margin-top:4px"></select></div>
+        <div><label>Сабақ ұзақтығы</label><div class="row" id="pm" style="margin-top:6px"><button class="chip" data-v="40" aria-pressed="true">40 минут</button><button class="chip" data-v="45" aria-pressed="false">45 минут</button></div></div>
+        <label class="tg"><input type="checkbox" id="pe" checked> ЕБҚ оқушыларына бейімдеу</label>
+        <label class="tg"><input type="checkbox" id="pp" checked> ЖИ промптын көрсету</label>
+        <div class="row"><button class="btn sm b" id="pcopy">Көшіру</button><button class="btn sm" id="pword">Word (.doc)</button><button class="btn sm prt" id="pprint">Басып шығару</button></div>
+      </div>
+      <article class="card doc st" style="--i:3" id="pdoc"></article>
+    </div>
+    <h2 class="h2 rv" style="margin-top:52px">Мұғалімге арналған дайын промпттар</h2>
+    <p class="lead rv" style="margin:-10px 0 20px">ChatGPT, Claude немесе Gemini-ге көшіріп қойыңыз. ЖИ жауабын міндетті түрде оқулықпен салыстырып тексеріңіз.</p>
+    <div class="prompts" id="prompts"></div>
+  </div>
+</section>
+
+<!-- ================= SHEETS ================= -->
+<section data-page="sheets" hidden>
+  <div class="banner by"><div class="wrap">
+    <span class="crumb st">№13 тақырып · Үлестірме</span>
+    <h1 class="st" style="--i:1">Үлестірме парақ генераторы</h1>
+    <p class="lead st" style="--i:2">Тақырып пен деңгейді таңдаңыз — әр жолы жаңа мысалдар жасалады. А және Б нұсқалары көшіруге жол бермейді, жауаптар кілті мұғалімге арналған.</p>
+    <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><rect class="flo" x="30" y="40" width="110" height="140" rx="6" fill="#fff" stroke="#111" stroke-width="4"/><rect class="flo" style="animation-delay:-2s" x="70" y="20" width="110" height="140" rx="6" fill="#ff4b33" stroke="#111" stroke-width="4"/><path d="M92 60h66M92 86h66M92 112h40" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+  </div></div>
+  <div class="wrap sec">
+    <div class="two">
+      <div class="card form st" style="--i:2">
+        <div><label for="wt">Тақырып</label><select id="wt" style="margin-top:4px"></select></div>
+        <div><label>Деңгей</label><div class="row" id="wl" style="margin-top:6px"><button class="chip" data-v="0" aria-pressed="false">А · жеңіл</button><button class="chip" data-v="1" aria-pressed="true">В · орта</button><button class="chip" data-v="2" aria-pressed="false">С · күрделі</button></div></div>
+        <div><label for="wn">Тапсырма саны: <output id="wno">8</output></label><input type="range" id="wn" min="4" max="20" value="8"></div>
+        <div><label>Нұсқа</label><div class="row" id="wv" style="margin-top:6px"><button class="chip" data-v="1" aria-pressed="true">А нұсқа</button><button class="chip" data-v="2" aria-pressed="false">Б нұсқа</button></div></div>
+        <label class="tg"><input type="checkbox" id="wk" checked> Жауаптар кілтін қосу</label>
+        <button class="btn r" id="wgen">↻ Жаңа мысалдар</button>
+        <div class="row"><button class="btn sm" id="wword">Word (.doc)</button><button class="btn sm" id="wcopy">Көшіру</button><button class="btn sm prt" id="wprint">Басып шығару</button></div>
+      </div>
+      <div class="sheet st" style="--i:3" id="sheet"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section data-page="about" hidden>
+  <div class="banner bk"><div class="wrap">
+    <span class="crumb st">Жоба паспорты</span>
+    <h1 class="st" style="--i:1">Жоба туралы және тексеру</h1>
+    <p class="lead st" style="--i:2">«Цифрлық мұғалім көмекшісі» — «АКТ» пәні бойынша жобалық жұмыс. Курс тақырыптары, оқыту нәтижелері, ЖИ декларациясы, автотест және кері байланыс.</p>
+    <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><circle class="pul" cx="70" cy="80" r="50" fill="#2b50ff" stroke="#f4f3ee" stroke-width="4"/><polygon class="flo" points="90,180 140,90 190,180" fill="#ffd21f" stroke="#f4f3ee" stroke-width="4" stroke-linejoin="round"/><rect class="spin" x="20" y="140" width="44" height="44" fill="#ff4b33" stroke="#f4f3ee" stroke-width="4"/></svg>
+  </div></div>
+  <div class="wrap sec">
+    <div class="cols">
+      <div class="card box st" style="--i:2"><h3>Қамтылған курс тақырыптары</h3>
+        <table class="stack"><thead><tr><th>№</th><th>Тақырып</th><th>Сайттағы беті</th></tr></thead><tbody>
+        <tr><td>3</td><td>Математикалық формулаларға арналған электрондық анықтамалық</td><td>Формулалар</td></tr>
+        <tr><td>9</td><td>Математикалық есептерді шешуге арналған цифрлық нұсқаулық</td><td>Нұсқаулықтар</td></tr>
+        <tr><td>13</td><td>Математика пәніне арналған білім беру веб-сайтын жасау</td><td>Бүкіл сайт, Үлестірме</td></tr>
+        <tr><td>14</td><td>ЖИ көмегімен математикалық тапсырмалар әзірлеу</td><td>Сабақ жоспарлары</td></tr></tbody></table></div>
+      <div class="card box st" style="--i:3"><h3>Оқыту нәтижелері (ОН)</h3>
+        <table class="stack"><thead><tr><th>ОН</th><th>Сайтта қалай көрінеді</th></tr></thead><tbody>
+        <tr><td>ОН1</td><td>Құралдарды таңдау негізделген; ЖИ декларациясы, авторлық құқық және дереккөздер көрсетілген.</td></tr>
+        <tr><td>ОН2</td><td>Ресурс желіде жарияланған, сілтеме арқылы кез келген құрылғыдан ашылады, бұлттағы бумамен бөлісіледі.</td></tr>
+        <tr><td>ОН3</td><td>Интерактивті график, есептегіштер, қадамдық шешуші, парақ генераторы жұмыс істейді.</td></tr>
+        <tr><td>ОН4</td><td>Кері байланыс деректері кесте мен диаграммаға түседі; жеке деректер жиналмайды.</td></tr></tbody></table></div>
+      <div class="card box rv"><h3>ЖИ-ді пайдалану декларациясы</h3>
+        <table class="stack"><thead><tr><th>Құрал</th><th>Мақсаты</th><th>Тексеру тәсілі</th></tr></thead><tbody>
+        <tr><td>ChatGPT / Claude</td><td>Сабақ жоспарларының жобасы, промпттар жинағы, мәтінді редакциялау</td><td>Оқулықпен салыстыру, мысалдарды қолмен шығару</td></tr>
+        <tr><td>Canva Magic</td><td>Иконкалар мен слайд безендіру идеялары</td><td>Мазмұнға сәйкестігін топ тексерді</td></tr>
+        <tr><td>Сайттың өз коды</td><td>Есептегіштер мен генератор жауаптары</td><td>Автотест (оң жақта)</td></tr></tbody></table>
+        <p style="margin-top:10px;font-size:14px;color:var(--mute)">Сабақ жоспарлары — ЖИ ұсынған жоба. Мұғалім оны сыныбына бейімдеп, жауапкершілікті өзі алады.</p></div>
+      <div class="card box rv"><h3>Жұмыс қабілеттілігін тексеру</h3>
+        <p style="font-size:14px;color:var(--mute);margin-bottom:12px">Батырманы басыңыз — сайт өз есептегіштері мен генераторын жүздеген мысалмен тексереді.</p>
+        <button class="btn r sm" id="runT">▶ Автотестті іске қосу</button>
+        <div class="scroll" style="margin-top:14px"><table id="ttab"><thead><tr><th>Тексерілетін функция</th><th>Күтілетін нәтиже</th><th>Мәртебесі</th></tr></thead><tbody><tr><td colspan="3" style="color:var(--mute)">Тест әлі іске қосылған жоқ</td></tr></tbody></table></div></div>
+      <div class="card box rv"><h3>Кері байланыс сауалнамасы</h3>
+        <form id="sv" style="display:grid;gap:12px">
+          <div><label for="svr">Сіз кімсіз?</label><select id="svr" style="margin-top:4px"><option>Мұғалім</option><option>Студент</option><option>Оқушы</option><option>Басқа</option></select></div>
+          <div><label for="svs">Ең пайдалы бөлім</label><select id="svs" style="margin-top:4px"><option>Графиктер</option><option>Формулалар</option><option>Нұсқаулықтар</option><option>Сабақ жоспарлары</option><option>Үлестірме</option></select></div>
+          <div><label>Баға</label><div class="rate" id="svq" style="margin-top:4px"></div></div>
+          <div><label for="svc">Ұсыныс (міндетті емес)</label><textarea id="svc" maxlength="300" style="margin-top:4px"></textarea></div>
+          <button class="btn b sm" type="submit" style="justify-self:start">Жіберу</button>
+        </form>
+        <p style="font-size:13px;color:var(--mute);margin-top:10px">Жауаптар тек осы браузерде сақталады; есім, пошта сияқты жеке деректер сұралмайды.</p></div>
+      <div class="card box rv"><h3>Сауалнама нәтижелері</h3><div id="svres"></div></div>
+    </div>
+    <div class="card box rv" style="margin-top:22px"><h3>Авторлық құқық, қауіпсіздік және дереккөздер</h3>
+      <p style="color:var(--mute)">Сайттағы мәтіндер, формулалар, графиктер мен иконкалар жоба тобы мен ЖИ көмегімен жасалған; бөгде суреттер қолданылмаған. Сайт тіркелуді, құпиясөзді, жеке деректерді сұрамайды, cookie жинамайды.</p>
+      <ol style="margin:12px 0 0;padding-left:20px;font-size:14px;line-height:1.9">
+        <li>GeoGebra — <a href="https://www.geogebra.org">https://www.geogebra.org</a></li>
+        <li>Desmos графиктік калькуляторы — <a href="https://www.desmos.com/calculator">https://www.desmos.com/calculator</a></li>
+        <li>Google Sites — <a href="https://sites.google.com">https://sites.google.com</a></li>
+        <li>Canva — <a href="https://www.canva.com">https://www.canva.com</a></li>
+        <li>ChatGPT — <a href="https://chatgpt.com">https://chatgpt.com</a></li>
+        <li>Пойа Д. Есепті қалай шешуге болады (How to Solve It). — Принстон, 1945.</li>
+      </ol></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>МатКөмекші · «АКТ» пәні бойынша жобалық жұмыс · Абай атындағы ҚазҰПУ, 2026</span><span class="hide-s">Іздеу: Ctrl K немесе /</span></div></footer>
+
+<div class="pal" id="pal" role="dialog" aria-label="Сайт бойынша іздеу"><div class="card palb"><input type="text" id="palq" placeholder="Формула, нұсқаулық, сабақ жоспары…" aria-label="Іздеу сөзі"><div class="palr" id="palr"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
