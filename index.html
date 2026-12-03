@@ -4,9 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>МатКөмекші — мұғалім көмекшісі</title>
+<meta name="description" content="Математика мұғалімінің цифрлық көмекшісі: интерактивті графиктер, геометрия, 35 формула, қадамдық шешуші, сабақ жоспарлары, оқушыларға тест және үлестірме генераторы.">
+<meta name="theme-color" content="#FFD21F">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="МатКөмекші">
+<meta property="og:title" content="МатКөмекші — математика мұғалімінің цифрлық көмекшісі">
+<meta property="og:description" content="Графиктер, геометрия, 35 формула, қадамдық шешуші, сабақ жоспарлары, тест және үлестірме генераторы — бір сілтемеде.">
+<meta property="og:url" content="https://aydyrys660-tech.github.io/-/">
+<meta property="og:image" content="https://aydyrys660-tech.github.io/-/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -15,7 +28,7 @@
   <nav class="nav" aria-label="Негізгі мәзір">
     <a class="logo" href="#home"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="10" fill="#2b50ff" stroke="#111" stroke-width="2"/><circle cx="27" cy="11" r="5" fill="#ffd21f" stroke="#111" stroke-width="2"/><path d="M7 25 L14 14 L21 25 Z" fill="#ff4b33" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>МатКөмекші</a>
     <div class="links" id="links"><span class="ind" id="ind"></span>
-      <a href="#home">Басты бет</a><a href="#graph">Графиктер</a><a href="#formulas">Формулалар</a><a href="#guides">Нұсқаулықтар</a><a href="#plans">Сабақ жоспарлары</a><a href="#sheets">Үлестірме</a><a href="#about">Жоба туралы</a>
+      <a href="#home">Басты бет</a><a href="#graph">Графиктер</a><a href="#geometry">Геометрия</a><a href="#formulas">Формулалар</a><a href="#guides">Нұсқаулықтар</a><a href="#plans">Жоспарлар</a><a href="#sheets">Үлестірме</a><a href="#quiz">Тест</a><a href="#about">Жоба туралы</a>
     </div>
     <button class="icob" id="openPal" aria-label="Іздеу (Ctrl K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg></button>
     <button class="icob" id="accb" aria-label="Қолжетімділік баптаулары" aria-expanded="false">Aa</button>
@@ -30,7 +43,7 @@
   </div>
 </header>
 <div class="drawer" id="drawer"><nav aria-label="Мобильді мәзір" id="dlinks">
-  <a href="#home">Басты бет</a><a href="#graph">Графиктер</a><a href="#formulas">Формулалар</a><a href="#guides">Нұсқаулықтар</a><a href="#plans">Сабақ жоспарлары</a><a href="#sheets">Үлестірме</a><a href="#about">Жоба туралы</a>
+  <a href="#home">Басты бет</a><a href="#graph">Графиктер</a><a href="#geometry">Геометрия</a><a href="#formulas">Формулалар</a><a href="#guides">Нұсқаулықтар</a><a href="#plans">Жоспарлар</a><a href="#sheets">Үлестірме</a><a href="#quiz">Тест</a><a href="#about">Жоба туралы</a>
 </nav></div>
 
 <main>
@@ -104,6 +117,48 @@
   </div>
 </section>
 
+
+<!-- ================= GEOMETRY ================= -->
+<section data-page="geometry" hidden>
+  <div class="banner bt"><div class="wrap">
+    <span class="crumb st">Интерактивті геометрия</span>
+    <h1 class="st" style="--i:1">Геометрия зертханасы</h1>
+    <p class="lead st" style="--i:2">Үшбұрыштың төбелерін сүйреңіз, шеңбердің радиусы мен бұрышын өзгертіңіз, кеңістіктік денелерді айналдырыңыз — барлық өлшемдер мен формулалар бірден есептеледі.</p>
+    <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><g class="spin"><polygon points="100,22 178,160 22,160" fill="#ffd21f" stroke="#111" stroke-width="4" stroke-linejoin="round"/></g><circle class="pul" cx="100" cy="112" r="34" fill="#fff" stroke="#111" stroke-width="4"/></svg>
+  </div></div>
+  <div class="wrap sec">
+    <div class="gtabs st" style="--i:2" id="geotabs" role="tablist"><button class="chip" role="tab" aria-selected="true" data-t="tri">Үшбұрыш</button><button class="chip" role="tab" aria-selected="false" data-t="cir">Шеңбер және сектор</button><button class="chip" role="tab" aria-selected="false" data-t="s3d">Кеңістіктік денелер</button></div>
+    <div class="glay geo-p st" style="--i:3" data-geo="tri">
+      <div class="card board"><div class="fig gfig" id="tfig"><canvas id="tcv"></canvas><div class="readout">Төбелерді (A, B, C) сүйреңіз</div></div></div>
+      <div class="card side">
+        <div class="pres" id="tpres"></div>
+        <label class="tg"><input type="checkbox" id="tcirc"> Сырттай сызылған шеңбер</label>
+        <label class="tg"><input type="checkbox" id="tinc"> Іштей сызылған шеңбер</label>
+        <label class="tg"><input type="checkbox" id="talt"> Биіктіктер</label>
+        <table id="tinfo" class="gtab"></table>
+        <p class="tnote" id="tnote"></p>
+      </div>
+    </div>
+    <div class="glay geo-p" data-geo="cir" hidden>
+      <div class="card board"><div class="fig gfig" id="cfig"><canvas id="ccv"></canvas></div></div>
+      <div class="card side">
+        <div class="sl"><b>r</b><input type="range" id="cr" min="1" max="10" step="0.5" value="5" aria-label="Радиус"><output id="cro">5</output></div>
+        <div class="sl"><b>θ°</b><input type="range" id="ct" min="0" max="360" step="5" value="120" aria-label="Орталық бұрыш"><output id="cto">120</output></div>
+        <table id="cinfo" class="gtab"></table>
+      </div>
+    </div>
+    <div class="glay geo-p" data-geo="s3d" hidden>
+      <div class="card board"><div class="fig gfig" id="sfig"><canvas id="scv"></canvas><div class="readout">Тышқанмен немесе саусақпен айналдырыңыз</div></div></div>
+      <div class="card side">
+        <div class="pres" id="spres"></div>
+        <div id="sdims"></div>
+        <label class="tg"><input type="checkbox" id="srot" checked> Өздігінен айналу</label>
+        <table id="sinfo" class="gtab"></table>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= FORMULAS ================= -->
 <section data-page="formulas" hidden>
   <div class="banner by"><div class="wrap">
@@ -149,6 +204,9 @@
         <div><label>Сабақ ұзақтығы</label><div class="row" id="pm" style="margin-top:6px"><button class="chip" data-v="40" aria-pressed="true">40 минут</button><button class="chip" data-v="45" aria-pressed="false">45 минут</button></div></div>
         <label class="tg"><input type="checkbox" id="pe" checked> ЕБҚ оқушыларына бейімдеу</label>
         <label class="tg"><input type="checkbox" id="pp" checked> ЖИ промптын көрсету</label>
+        <label class="tg"><input type="checkbox" id="pedit"> ✎ Өңдеу режимі</label>
+        <p class="pstat" id="pstat">Мәтінді тікелей түзетуге болады: өзгерістер осы құрылғыда автоматты сақталады.</p>
+        <button class="btn sm" id="preset" hidden>↺ Бастапқы нұсқаға қайтару</button>
         <div class="row"><button class="btn sm b" id="pcopy">Көшіру</button><button class="btn sm" id="pword">Word (.doc)</button><button class="btn sm prt" id="pprint">Басып шығару</button></div>
       </div>
       <article class="card doc st" style="--i:3" id="pdoc"></article>
@@ -179,6 +237,29 @@
         <div class="row"><button class="btn sm" id="wword">Word (.doc)</button><button class="btn sm" id="wcopy">Көшіру</button><button class="btn sm prt" id="wprint">Басып шығару</button></div>
       </div>
       <div class="sheet st" style="--i:3" id="sheet"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= QUIZ ================= -->
+<section data-page="quiz" hidden>
+  <div class="banner br"><div class="wrap">
+    <span class="crumb st">Оқушыларға арналған</span>
+    <h1 class="st" style="--i:1">Өзіңді тексер</h1>
+    <p class="lead st" style="--i:2">Тақырып пен деңгейді таңда да, тестті баста. Әр жауаптан кейін дұрыс-бұрысы бірден көрсетіледі, соңында бағаң мен қателерің шығады.</p>
+    <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><circle class="pul" cx="100" cy="100" r="70" fill="#ffd21f" stroke="#111" stroke-width="4"/><path class="draw" d="M62 102 L90 130 L142 74" fill="none" stroke="#111" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div></div>
+  <div class="wrap sec">
+    <div class="two">
+      <div class="card form st" style="--i:2">
+        <div><label for="qt">Тақырып</label><select id="qt" style="margin-top:4px"></select></div>
+        <div><label>Деңгей</label><div class="row" id="ql" style="margin-top:6px"><button class="chip" data-v="0" aria-pressed="true">А · жеңіл</button><button class="chip" data-v="1" aria-pressed="false">В · орта</button><button class="chip" data-v="2" aria-pressed="false">С · күрделі</button></div></div>
+        <div><label>Сұрақ саны</label><div class="row" id="qn" style="margin-top:6px"><button class="chip" data-v="5" aria-pressed="false">5</button><button class="chip" data-v="10" aria-pressed="true">10</button><button class="chip" data-v="15" aria-pressed="false">15</button></div></div>
+        <button class="btn r" id="qstart">▶ Тестті бастау</button>
+        <div><h3 style="font-size:16px;margin:6px 0 8px">Соңғы нәтижелерім</h3><div id="qhist"></div></div>
+      </div>
+      <div class="card quiz st" style="--i:3" id="qbox"></div>
     </div>
   </div>
 </section>
@@ -218,7 +299,7 @@
       <div class="card box rv"><h3>Кері байланыс сауалнамасы</h3>
         <form id="sv" style="display:grid;gap:12px">
           <div><label for="svr">Сіз кімсіз?</label><select id="svr" style="margin-top:4px"><option>Мұғалім</option><option>Студент</option><option>Оқушы</option><option>Басқа</option></select></div>
-          <div><label for="svs">Ең пайдалы бөлім</label><select id="svs" style="margin-top:4px"><option>Графиктер</option><option>Формулалар</option><option>Нұсқаулықтар</option><option>Сабақ жоспарлары</option><option>Үлестірме</option></select></div>
+          <div><label for="svs">Ең пайдалы бөлім</label><select id="svs" style="margin-top:4px"><option>Графиктер</option><option>Геометрия</option><option>Формулалар</option><option>Нұсқаулықтар</option><option>Сабақ жоспарлары</option><option>Үлестірме</option><option>Тест</option></select></div>
           <div><label>Баға</label><div class="rate" id="svq" style="margin-top:4px"></div></div>
           <div><label for="svc">Ұсыныс (міндетті емес)</label><textarea id="svc" maxlength="300" style="margin-top:4px"></textarea></div>
           <button class="btn b sm" type="submit" style="justify-self:start">Жіберу</button>

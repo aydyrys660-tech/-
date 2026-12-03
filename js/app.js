@@ -2,7 +2,9 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
-const R=x=>`<span class="rt">√<span>${x}</span></span>`;
+const R=x=>`<span class="rt"><span class="rs">√</span><span class="rr">${x}</span></span>`;
+const SS=(sub,sup)=>`<span class="ss"><sup>${sup}</sup><sub>${sub}</sub></span>`;
+const INT=(a,b)=>`<span class="int">∫</span>${SS(a,b)}`;
 const fmt=n=>{if(!isFinite(n))return '—';let s=String(+(+n).toFixed(4));return s.replace('-','−').replace('.',',')};
 const pn=n=>n<0?`(${fmt(n)})`:fmt(n);
 const num=v=>parseFloat(String(v).replace(',','.').replace('−','-'));
@@ -51,12 +53,12 @@ const FORM=[
 {c:'an',n:'Негізгі туындылар',h:'(sin x)′ = cos x, &nbsp; (cos x)′ = −sin x<br>(e<sup>x</sup>)′ = e<sup>x</sup>, &nbsp; (ln x)′ = 1/x',p:"(sin x)' = cos x; (cos x)' = -sin x; (e^x)' = e^x; (ln x)' = 1/x"},
 {c:'an',n:'Көбейтінді мен бөлінді туындысы',h:`(uv)′ = u′v + uv′<br>(${F('u','v')})′ = ${F('u′v − uv′','v<sup>2</sup>')}`,p:"(uv)' = u'v + uv'; (u/v)' = (u'v - uv')/v^2"},
 {c:'an',n:'Жанаманың теңдеуі',h:'y = f(x<sub>0</sub>) + f′(x<sub>0</sub>)(x − x<sub>0</sub>)',p:"y = f(x0) + f'(x0)(x - x0)"},
-{c:'an',n:'Анықталмаған интеграл',h:`∫x<sup>n</sup>dx = ${F('x<sup>n+1</sup>','n + 1')} + C, &nbsp; n ≠ −1`,p:'∫x^n dx = x^(n+1)/(n+1) + C'},
-{c:'an',n:'Ньютон — Лейбниц формуласы',h:'∫<sub>a</sub><sup>b</sup> f(x)dx = F(b) − F(a)',p:'∫[a,b] f(x)dx = F(b) - F(a)',in:['n','a','b'],v:[2,0,3],f:([n,a,b])=>n===-1?'n ≠ −1':`∫ₐᵇ xⁿdx = ${fmt((b**(n+1)-a**(n+1))/(n+1))}`},
+{c:'an',n:'Анықталмаған интеграл',h:`<span class="int">∫</span>x<sup>n</sup>dx = ${F('x<sup>n+1</sup>','n + 1')} + C, &nbsp; n ≠ −1`,p:'∫x^n dx = x^(n+1)/(n+1) + C'},
+{c:'an',n:'Ньютон — Лейбниц формуласы',h:`${INT('a','b')} f(x)dx = F(b) − F(a)`,p:'∫[a,b] f(x)dx = F(b) - F(a)',in:['n','a','b'],v:[2,0,3],f:([n,a,b])=>n===-1?'n ≠ −1':`∫ₐᵇ xⁿdx = ${fmt((b**(n+1)-a**(n+1))/(n+1))}`},
 {c:'prob',n:'Классикалық ықтималдық',h:`P(A) = ${F('m','n')}`,p:'P(A) = m/n',in:['m','n'],v:[3,6],f:([m,n])=>n>0&&m>=0&&m<=n?`P(A) = ${fmt(m/n)}`:'0 ≤ m ≤ n болуы керек'},
 {c:'prob',n:'Алмастырулар',h:'P<sub>n</sub> = n! = 1·2·3·…·n',p:'P_n = n!',in:['n'],v:[5],f:([n])=>`Pₙ = ${fmt(fact(n))}`},
-{c:'prob',n:'Терулер',h:`C<sub>n</sub><sup>k</sup> = ${F('n!','k!(n − k)!')}`,p:'C(n,k) = n! / (k!(n-k)!)',in:['n','k'],v:[6,2],f:([n,k])=>k>n?'k ≤ n болуы керек':`C = ${fmt(fact(n)/(fact(k)*fact(n-k)))}`},
-{c:'prob',n:'Орналастырулар',h:`A<sub>n</sub><sup>k</sup> = ${F('n!','(n − k)!')}`,p:'A(n,k) = n! / (n-k)!',in:['n','k'],v:[5,3],f:([n,k])=>k>n?'k ≤ n болуы керек':`A = ${fmt(fact(n)/fact(n-k))}`},
+{c:'prob',n:'Терулер',h:`C${SS('n','k')} = ${F('n!','k!(n − k)!')}`,p:'C(n,k) = n! / (k!(n-k)!)',in:['n','k'],v:[6,2],f:([n,k])=>k>n?'k ≤ n болуы керек':`C = ${fmt(fact(n)/(fact(k)*fact(n-k)))}`},
+{c:'prob',n:'Орналастырулар',h:`A${SS('n','k')} = ${F('n!','(n − k)!')}`,p:'A(n,k) = n! / (n-k)!',in:['n','k'],v:[5,3],f:([n,k])=>k>n?'k ≤ n болуы керек':`A = ${fmt(fact(n)/fact(n-k))}`},
 {c:'prob',n:'Арифметикалық орта',h:`x̄ = ${F('x<sub>1</sub> + x<sub>2</sub> + … + x<sub>n</sub>','n')}`,p:'x̄ = (x1 + ... + xn)/n',in:['x₁','x₂','x₃','x₄'],v:[4,5,3,5],f:v=>`x̄ = ${fmt(v.reduce((s,x)=>s+x,0)/v.length)}`}
 ];
 let fcat='all';
@@ -161,23 +163,46 @@ diff:'Озат оқушыларға физикалық мағынасы бар �
 let pmin='40';
 $('#pg').innerHTML=PLANS.map((p,i)=>`<option value="${i}">${p.g}-сынып · ${p.t}</option>`).join('');
 const promptOf=p=>`${p.g}-сыныпқа «${p.t}» тақырыбына ${pmin} минуттық қысқа мерзімді сабақ жоспарын құрастыр: оқу мақсаты, бағалау критерийлері, 6 кезең (мұғалім әрекеті, оқушы әрекеті, ресурс), саралау және ЕБҚ оқушыларына бейімдеу. Қазақ тілінде, нақты мысалдармен.`;
-const renderP=anim=>{const p=PLANS[$('#pg').value],m=MIN[pmin];
-  $('#pdoc').innerHTML=`<span class="ftag c-alg">Қысқа мерзімді жоспар</span><h3>${p.t}</h3><div class="meta"><span>${p.g}-сынып</span><span>${pmin} минут</span><span>Математика</span></div>
-  <h4>Оқу мақсаты</h4><p>${p.goal}</p><h4>Бағалау критерийлері</h4><ul>${p.crit.map(c=>`<li>${c}</li>`).join('')}</ul>
-  <h4>Сабақ барысы</h4><div class="scroll"><table class="stack"><thead><tr><th>Кезең</th><th>Уақыты</th><th>Мұғалім әрекеті</th><th>Оқушы әрекеті</th><th>Ресурс</th></tr></thead><tbody>${p.s.map((r,i)=>`<tr><td><b>${STG[i]}</b></td><td class="n">${m[i]} мин</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
-  <h4>Саралау</h4><p>${p.diff}</p>${$('#pe').checked?`<h4>ЕБҚ оқушыларына бейімдеу</h4><p>${p.ebk}</p>`:''}
-  ${$('#pp').checked?`<div class="aibox"><b>ЖИ промпты (жоспар осы сұраныспен дайындалды, мұғалім тексеруге тиіс):</b><br>${esc(promptOf(p))}</div>`:''}`;if(anim)replay($('#pdoc'))};
+const PKEY=i=>'mk-plan-'+i;
+const planData=i=>{const p=PLANS[i],o=store.get(PKEY(i),{});const g=(k,d)=>(typeof o[k]==='string'?o[k]:d);
+  return {g:p.g,t:g('t',p.t),goal:g('goal',p.goal),crit:p.crit.map((c,j)=>g('c'+j,c)),s:p.s.map((r,j)=>r.map((x,k)=>g(`s${j}_${k}`,x))),diff:g('diff',p.diff),ebk:g('ebk',p.ebk),edited:Object.keys(o).length>0}};
+const origVal=(i,k)=>{const p=PLANS[i];if(k==='t')return p.t;if(k==='goal')return p.goal;if(k==='diff')return p.diff;if(k==='ebk')return p.ebk;if(k[0]==='c')return p.crit[+k.slice(1)];const m=k.match(/^s(\d)_(\d)$/);return m?p.s[+m[1]][+m[2]]:''};
+const E=(k,t)=>`<span data-f="${k}">${esc(t)}</span>`;
+const renderP=anim=>{const i=+$('#pg').value,d=planData(i),m=MIN[pmin];let cum=0;
+  const pe=$('#pe').checked,pp=$('#pp').checked;
+  $('#pdoc').innerHTML=`<div class="pl-head"><span class="ftag c-alg">Қысқа мерзімді жоспар</span>${d.edited?'<span class="chg">Өзгертілген нұсқа</span>':''}</div>
+  <h3>${E('t',d.t)}</h3><div class="meta"><span>${d.g}-сынып</span><span>${pmin} минут</span><span>Математика</span><span>6 кезең</span></div>
+  <div class="pl-goal"><b>Оқу мақсаты</b>${E('goal',d.goal)}</div>
+  <h4>Бағалау критерийлері</h4><div class="crit">${d.crit.map((c,j)=>`<div><i>${j+1}</i>${E('c'+j,c)}</div>`).join('')}</div>
+  <h4>Сабақ барысы</h4><div class="tl">${d.s.map((r,j)=>{const a=cum;cum+=m[j];return `<div class="stg" style="animation:rise .45s ${j*70}ms both"><div class="tm"><b>${m[j]} мин</b><small>${a}–${cum} мин</small></div><h4>${STG[j]}</h4><div class="cols2"><p><b>Мұғалім әрекеті</b>${E(`s${j}_0`,r[0])}</p><p><b>Оқушы әрекеті</b>${E(`s${j}_1`,r[1])}</p></div><span class="rsc">Ресурс: ${E(`s${j}_2`,r[2])}</span></div>`}).join('')}</div>
+  <div class="pl-box d"><b>Саралау</b>${E('diff',d.diff)}</div>
+  ${pe?`<div class="pl-box e"><b>ЕБҚ оқушыларына бейімдеу</b>${E('ebk',d.ebk)}</div>`:''}
+  ${pp?`<div class="aibox"><b>ЖИ промпты (жоспардың жобасы осы сұраныспен дайындалды, мұғалім тексеруге тиіс):</b><br>${esc(promptOf(PLANS[i]))}</div>`:''}`;
+  const ed=$('#pedit').checked;$('#pdoc').classList.toggle('editing',ed);
+  $$('#pdoc [data-f]').forEach(x=>{if(ed){x.contentEditable='true';x.spellcheck=false}});
+  $('#preset').hidden=!d.edited;
+  $('#pstat').textContent=ed?'Сызықпен белгіленген мәтінді басып, түзетіңіз. Өзгерістер осы құрылғыда автоматты сақталады.':(d.edited?'Бұл жоспарды сіз өзгерткенсіз. Бастапқы нұсқаға кез келген уақытта қайтаруға болады.':'Мәтінді өзгерту үшін «Өңдеу режимін» қосыңыз.');
+  if(anim)replay($('#pdoc'))};
+let psave;$('#pdoc').addEventListener('input',e=>{const f=e.target.closest('[data-f]');if(!f)return;clearTimeout(psave);psave=setTimeout(()=>{const i=+$('#pg').value,o=store.get(PKEY(i),{}),k=f.dataset.f,v=f.innerText.replace(/\s+/g,' ').trim();if(!v||v===origVal(i,k))delete o[k];else o[k]=v;store.set(PKEY(i),o);$('#preset').hidden=!Object.keys(o).length;toast('Сақталды ✓')},500)});
+$('#pdoc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('[data-f]')){e.preventDefault();e.target.blur()}});
+$('#pedit').addEventListener('change',()=>renderP(0));
+$('#preset').onclick=()=>{store.set(PKEY(+$('#pg').value),{});renderP(1);toast('Бастапқы нұсқа қайтарылды')};
 $('#pg').addEventListener('change',()=>renderP(1));['#pe','#pp'].forEach(s=>$(s).addEventListener('change',()=>renderP(0)));
 $('#pm').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;pmin=b.dataset.v;$$('#pm .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderP(0)});
 renderP(0);
+const planWord=()=>{const i=+$('#pg').value,d=planData(i),m=MIN[pmin];let cum=0;
+  return `<h2 style="text-align:center">Қысқа мерзімді жоспар</h2><p><b>Тақырып:</b> ${esc(d.t)}<br><b>Сынып:</b> ${d.g} &nbsp; <b>Ұзақтығы:</b> ${pmin} минут</p><p><b>Оқу мақсаты:</b> ${esc(d.goal)}</p><p><b>Бағалау критерийлері:</b></p><ol>${d.crit.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>
+  <table><tr><th>Кезең</th><th>Уақыты</th><th>Мұғалім әрекеті</th><th>Оқушы әрекеті</th><th>Ресурс</th></tr>${d.s.map((r,j)=>{const a=cum;cum+=m[j];return `<tr><td>${STG[j]}</td><td>${a}–${cum} мин</td><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`}).join('')}</table>
+  <p><b>Саралау:</b> ${esc(d.diff)}</p>${$('#pe').checked?`<p><b>ЕБҚ оқушыларына бейімдеу:</b> ${esc(d.ebk)}</p>`:''}`};
+const planText=()=>{const tmp=document.createElement('div');tmp.innerHTML=planWord();return tmp.innerText};
 const PROMPTS=[['Сабақ жоспары','«тақырып» бойынша «сынып»-қа 40 минуттық ҚМЖ құрастыр: оқу мақсаты, бағалау критерийлері, кезеңдер кестесі, саралау, ЕБҚ бейімдеуі.'],['Деңгейлік тапсырмалар','«тақырып» бойынша А, В, С деңгейлеріне 5-тен тапсырма құрастыр. Әрқайсысына жауап пен қысқа шешім жаз.'],['Типтік қателер','«тақырып» бойынша оқушылар жиі жіберетін 5 қатені атап, әрқайсысына мысал және қатені түзететін сұрақ ұсын.'],['ЕБҚ бейімдеу','Мына тапсырманы оқу қиындығы бар оқушыға бейімде: қысқа сөйлемдер, бір қадамнан, көрнекі тірек. Тапсырма: «…»'],['Өмірлік есептер','«тақырып» бойынша Қазақстан өміріне байланысты 5 мәтінді есеп құрастыр (баға теңгемен, қалалар атауы).'],['Бағалау рубрикасы','«тапсырма» үшін 3 деңгейлі (жоғары, орта, төмен) бағалау рубрикасын кесте түрінде жаса.'],['Тест сұрақтары','«тақырып» бойынша 10 тест сұрағы: 4 нұсқа, бір дұрыс жауап, дистракторлар типтік қателерге негізделсін.'],['ЖИ жауабын тексеру','Мына шешімді қадамдап тексер, қате болса қай қадамда екенін көрсет, бірақ дұрыс жауапты бірден айтпа: «…»']];
 $('#prompts').innerHTML=PROMPTS.map(([t,x],i)=>`<div class="card lift pc rv"><b style="font-family:Montserrat;font-weight:800">${t}</b><p>${x}</p><button class="btn sm" data-pr="${i}" style="align-self:start">Көшіру</button></div>`).join('');
 $('#prompts').addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(b)copy(PROMPTS[b.dataset.pr][1])});
 const printEl=el=>{el.classList.add('printing');try{window.print()}catch(e){}setTimeout(()=>el.classList.remove('printing'),600)};
-const wordDL=(el,name)=>{const html=`<html><head><meta charset="utf-8"><style>body{font-family:'Times New Roman';font-size:14pt}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px}.fr{display:inline-block;text-align:center}.fr span:first-child{border-bottom:1px solid #000;display:block}</style></head><body>${el.innerHTML}</body></html>`;
+const wordDL=(el,name)=>{const html=`<html><head><meta charset="utf-8"><style>body{font-family:'Times New Roman';font-size:14pt}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px}.fr{display:inline-block;text-align:center}.fr span:first-child{border-bottom:1px solid #000;display:block}</style></head><body>${typeof el==='string'?el:el.innerHTML}</body></html>`;
   try{if(DL){DL.save({filename:name,data:'﻿'+html}).then(()=>toast('Файл сақталды ✓')).catch(()=>toast('Жүктеу тоқтатылды — «Көшіру» батырмасын қолданыңыз'));return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+html],{type:'application/msword'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Файл жүктелуде ✓')}catch(e){toast('Бұл терезеде жүктеуге тыйым салынған — «Көшіру» батырмасын қолданыңыз')}};
-$('#pcopy').onclick=()=>copy($('#pdoc').innerText);$('#pprint').onclick=()=>printEl($('#pdoc'));$('#pword').onclick=()=>wordDL($('#pdoc'),'sabak-zhospary.doc');
+$('#pcopy').onclick=()=>copy(planText());$('#pprint').onclick=()=>printEl($('#pdoc'));$('#pword').onclick=()=>wordDL(planWord(),'sabak-zhospary.doc');
 
 /* ---------- WORKSHEETS ---------- */
 const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -263,6 +288,11 @@ addEventListener('pointerup',()=>drag=null);
 fig.addEventListener('pointermove',e=>{const r=fig.getBoundingClientRect();if(drag&&e.pointerType==='mouse'&&e.buttons){view.cx=drag.cx-(e.clientX-drag.x)/view.s;view.cy=drag.cy+(e.clientY-drag.y)/view.s}hover=e.clientX-r.left;draw()});
 fig.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;hover=null;$('#ro').textContent='Курсорды графикке апарыңыз';draw()});
 const zoom=k=>{view.s=Math.min(400,Math.max(6,view.s*k));draw()};
+let pinch=null;const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+fig.addEventListener('touchstart',e=>{if(e.touches.length===2){pinch={d:tdist(e.touches),s:view.s};drag=null}},{passive:true});
+fig.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinch){e.preventDefault();view.s=Math.min(400,Math.max(6,pinch.s*tdist(e.touches)/pinch.d));draw()}else if(e.touches.length===1&&drag&&!pinch){const t=e.touches[0];view.cx=drag.cx-(t.clientX-drag.x)/view.s;draw()}},{passive:false});
+fig.addEventListener('touchend',e=>{if(e.touches.length<2)pinch=null});
+fig.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoom(e.deltaY<0?1.1:1/1.1)},{passive:false});
 $('#zin').onclick=()=>zoom(1.3);$('#zout').onclick=()=>zoom(1/1.3);$('#zre').onclick=()=>{view={cx:0,cy:0,s:Math.max(26,W/22),init:1};draw()};
 let playing=null;$('#play').onclick=()=>{if(playing){cancelAnimationFrame(playing);playing=null;$('#play').textContent='▶ a параметрін тербелту';return}$('#play').textContent='❚❚ Тоқтату';const t0=performance.now();const st=t=>{P.a=+(3*Math.sin((t-t0)/700)).toFixed(2);$('#pa').value=P.a;$('#oa').textContent=fmt(P.a);prog=1;draw();playing=requestAnimationFrame(st)};playing=requestAnimationFrame(st)};
 new ResizeObserver(resize).observe(fig);readF();
@@ -273,13 +303,13 @@ $('#tk').innerHTML=[...TK,...TK].map(t=>`<span>${t}</span>`).join('');
 const STATS=[[FORM.length,'формула мен есептегіш','var(--blue)'],[GUIDES.length,'қадамдық нұсқаулық','var(--red)'],[PLANS.length,'сабақ жоспары, 5–11 сынып','var(--teal)'],[Object.keys(WS).length*3,'үлестірме түрі (тақырып × деңгей)','var(--ink)']];
 $('#stats').innerHTML=STATS.map(([n,l,c],i)=>`<div class="card stat rv"><b style="color:${c}" data-n="${n}">0</b><span>${l}</span></div>`).join('');
 const countUp=()=>$$('#stats b').forEach(b=>{const n=+b.dataset.n;if(calm()){b.textContent=n;return}const t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)});
-const IC={g:'<svg class="ic" viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="12" fill="#fff" stroke="#111" stroke-width="3"/><path d="M8 46 Q30 -6 52 46" fill="none" stroke="#2b50ff" stroke-width="5" stroke-linecap="round"/></svg>',
+const IC={t:'<svg class="ic" viewBox="0 0 60 60"><polygon points="30,4 56,18 56,44 30,58 4,44 4,18" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M4 18 L30 32 L56 18 M30 32 V58" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg>',q:'<svg class="ic" viewBox="0 0 60 60"><rect x="4" y="4" width="52" height="52" rx="12" fill="#ff4b33" stroke="#111" stroke-width="3"/><path d="M17 31l9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>',g:'<svg class="ic" viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="12" fill="#fff" stroke="#111" stroke-width="3"/><path d="M8 46 Q30 -6 52 46" fill="none" stroke="#2b50ff" stroke-width="5" stroke-linecap="round"/></svg>',
 f:'<svg class="ic" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#ffd21f" stroke="#111" stroke-width="3"/><text x="30" y="40" text-anchor="middle" font-family="Times New Roman" font-size="28" fill="#111">√x</text></svg>',
 s:'<svg class="ic" viewBox="0 0 60 60"><polygon points="4,56 30,6 56,56" fill="#ffd21f" stroke="#111" stroke-width="3" stroke-linejoin="round"/><text x="30" y="49" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="20" fill="#111">1·2·3</text></svg>',
 p:'<svg class="ic" viewBox="0 0 60 60"><rect x="8" y="3" width="44" height="54" rx="6" fill="#fff" stroke="#111" stroke-width="3"/><path d="M17 18h26M17 29h26M17 40h16" stroke="#111" stroke-width="4" stroke-linecap="round"/></svg>',
 w:'<svg class="ic" viewBox="0 0 60 60"><rect x="4" y="10" width="36" height="46" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><rect x="20" y="3" width="36" height="46" rx="4" fill="#2b50ff" stroke="#111" stroke-width="3"/><path d="M28 18h20M28 28h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
 a:'<svg class="ic" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#ff4b33" stroke="#f4f3ee" stroke-width="3"/><path d="M18 31l8 8 16-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
-const TILES=[['graph','t-b','g','Функция графиктері','Кез келген функцияны салып, параметрлерді жылжытыңыз; жанама мен мәндер кестесі бірден шығады.'],['formulas','','f','Формулалар анықтамалығы',`${FORM.length} формула, әрқайсысында есептегіш, іздеу және көшіру.`],['guides','t-r','s','Есеп шығару нұсқаулықтары','Өз сандарыңызбен қадамдап шешу, сыныпқа көрсету режимі.'],['plans','','p','Сабақ жоспарлары','5–11 сыныптарға ЖИ көмегімен дайындалған ҚМЖ, ЕБҚ бейімдеуі және промпттар.'],['sheets','t-y','w','Үлестірме генераторы','7 тақырып, 3 деңгей, А/Б нұсқа және жауаптар кілті — Word-қа бір басуда.'],['about','t-k','a','Жоба туралы','Курс тақырыптары, оқыту нәтижелері, ЖИ декларациясы, автотест және сауалнама.']];
+const TILES=[['graph','t-b','g','Функция графиктері','Кез келген функцияны салып, параметрлерді жылжытыңыз; жанама мен мәндер кестесі бірден шығады.'],['geometry','t-t','t','Геометрия зертханасы','Үшбұрыштың төбелерін сүйреу, шеңбер секторы, айналатын 3D денелер мен олардың формулалары.'],['formulas','','f','Формулалар анықтамалығы',`${FORM.length} формула, әрқайсысында есептегіш, іздеу және көшіру.`],['guides','t-r','s','Есеп шығару нұсқаулықтары','Өз сандарыңызбен қадамдап шешу, сыныпқа көрсету режимі.'],['plans','','p','Сабақ жоспарлары','5–11 сыныптарға ЖИ көмегімен дайындалған ҚМЖ, ЕБҚ бейімдеуі және промпттар.'],['sheets','t-y','w','Үлестірме генераторы','7 тақырып, 3 деңгей, А/Б нұсқа және жауаптар кілті — Word-қа бір басуда.'],['quiz','','q','Оқушыларға тест','7 тақырып, 3 деңгей: жауап бірден тексеріледі, соңында баға мен қателер шығады.'],['about','t-k','a','Жоба туралы','Курс тақырыптары, оқыту нәтижелері, ЖИ декларациясы, автотест және сауалнама.']];
 $('#tiles').innerHTML=TILES.map(([h,c,ic,t,d])=>`<a class="card lift tile rv ${c}" href="#${h}">${IC[ic]}<h3>${t}</h3><p>${d}</p><span class="go">Ашу <i>→</i></span></a>`).join('');
 const hero=$('#hero');hero.addEventListener('pointermove',e=>{if(calm())return;const r=hero.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width-.5,my=(e.clientY-r.top)/r.height-.5;$$('.px').forEach(g=>{const d=+g.dataset.d;g.style.transform=`translate(${mx*d}px,${my*d}px)`})});
 hero.addEventListener('pointerleave',()=>$$('.px').forEach(g=>g.style.transform=''));
@@ -302,27 +332,182 @@ $('#runT').onclick=()=>{const rows=[];const T=(name,exp,fn)=>{let ok=false,info=
   $('#ttab tbody').innerHTML=rows.map((r,i)=>r.replace('<tr>',`<tr style="animation:rise .4s ${i*60}ms both">`)).join('');const p=rows.filter(r=>r.includes('class="pass"')).length;toast(`Автотест: ${p} / ${rows.length} тексеру сәтті өтті`)};
 
 /* ---------- SURVEY ---------- */
+/* Ортақ сауалнама: Google Form жасағаннан кейін осы төрт жолды толтырыңыз (README қараңыз). */
+const GF={action:'',entry:{role:'',section:'',rate:'',comment:''},csv:'',sheet:''};
 let rate=0;$('#svq').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-r="${n}" aria-pressed="false" aria-label="${n} балл">${n}</button>`).join('');
 $('#svq').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;rate=+b.dataset.r;$$('#svq button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.r<=rate))});
-const SECS=['Графиктер','Формулалар','Нұсқаулықтар','Сабақ жоспарлары','Үлестірме'];
-const renderS=()=>{const d=store.get('mk-sv',[]);if(!d.length){$('#svres').innerHTML='<p style="color:var(--mute)">Әзірге жауап жоқ. Сауалнаманы толтырыңыз — нәтиже осында кесте мен диаграммаға айналады.</p>';return}
+const SECS=['Графиктер','Геометрия','Формулалар','Нұсқаулықтар','Сабақ жоспарлары','Үлестірме','Тест'];
+const parseCSV=t=>{const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows};
+const drawS=(d,src)=>{const badge=src==='google'?`<span class="svsrc">● Ортақ деректер · Google Sheets</span>${GF.sheet?` <a href="${GF.sheet}" style="font-size:13px;font-weight:700">Кестені ашу →</a>`:''}`:'<span class="svsrc">● Осы құрылғыдағы жауаптар</span>';
+  if(!d.length){$('#svres').innerHTML=badge+'<p style="color:var(--mute)">Әзірге жауап жоқ. Сауалнаманы толтырыңыз — нәтиже осында кесте мен диаграммаға айналады.</p>';return}
   const cnt=SECS.map(s=>d.filter(x=>x.s===s).length),mx=Math.max(...cnt,1),avg=d.reduce((s,x)=>s+x.r,0)/d.length;
-  $('#svres').innerHTML=`<p>Жауаптар саны: <b>${d.length}</b> · Орташа баға: <b>${fmt(avg)}</b> / 5</p><div class="bars">${SECS.map((s,i)=>`<div class="bar"><span>${s}</span><div><i style="width:0" data-w="${cnt[i]/mx*100}"></i></div><b style="text-align:right">${cnt[i]}</b></div>`).join('')}</div>
-  <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Рөлі</th><th>Бөлім</th><th>Баға</th><th>Ұсыныс</th></tr></thead><tbody>${d.slice(-5).reverse().map(x=>`<tr><td>${esc(x.ro)}</td><td>${esc(x.s)}</td><td class="n">${esc(x.r)}</td><td>${esc(x.c)}</td></tr>`).join('')}</tbody></table></div><button class="btn sm" id="svclr" style="margin-top:12px">Нәтижелерді тазалау</button>`;
+  $('#svres').innerHTML=`${badge}<p>Жауаптар саны: <b>${d.length}</b> · Орташа баға: <b>${fmt(avg)}</b> / 5</p><div class="bars">${SECS.map((s,i)=>`<div class="bar"><span>${s}</span><div><i style="width:0" data-w="${cnt[i]/mx*100}"></i></div><b style="text-align:right">${cnt[i]}</b></div>`).join('')}</div>
+  <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Рөлі</th><th>Бөлім</th><th>Баға</th><th>Ұсыныс</th></tr></thead><tbody>${d.slice(-5).reverse().map(x=>`<tr><td>${esc(x.ro)}</td><td>${esc(x.s)}</td><td class="n">${esc(x.r)}</td><td>${esc(x.c)}</td></tr>`).join('')}</tbody></table></div>${src==='local'?'<button class="btn sm" id="svclr" style="margin-top:12px">Нәтижелерді тазалау</button>':''}`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#svres .bar i').forEach(i=>i.style.width=i.dataset.w+'%')))};
-$('#sv').addEventListener('submit',e=>{e.preventDefault();if(!rate){toast('Алдымен 1–5 баға қойыңыз');return}const d=store.get('mk-sv',[]);d.push({ro:$('#svr').value,s:$('#svs').value,r:rate,c:$('#svc').value.trim().slice(0,300)});store.set('mk-sv',d);$('#svc').value='';rate=0;$$('#svq button').forEach(x=>x.setAttribute('aria-pressed',false));renderS();toast('Рақмет! Жауабыңыз есепке алынды')});
+const renderS=()=>{const local=store.get('mk-sv',[]);if(!GF.csv){drawS(local,'local');return}
+  fetch(GF.csv+(GF.csv.includes('?')?'&':'?')+'t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const d=parseCSV(t).slice(1).map(r=>({ro:r[1]||'',s:r[2]||'',r:+r[3]||0,c:r[4]||''})).filter(x=>x.r);drawS(d,'google')}).catch(()=>drawS(local,'local'))};
+$('#sv').addEventListener('submit',e=>{e.preventDefault();if(!rate){toast('Алдымен 1–5 баға қойыңыз');return}
+  const ans={ro:$('#svr').value,s:$('#svs').value,r:rate,c:$('#svc').value.trim().slice(0,300)};
+  const d=store.get('mk-sv',[]);d.push(ans);store.set('mk-sv',d);
+  if(GF.action){const body=new URLSearchParams();body.append(GF.entry.role,ans.ro);body.append(GF.entry.section,ans.s);body.append(GF.entry.rate,String(ans.r));body.append(GF.entry.comment,ans.c);
+    fetch(GF.action,{method:'POST',mode:'no-cors',body}).then(()=>toast('Рақмет! Жауабыңыз ортақ кестеге жіберілді ✓')).catch(()=>toast('Желі қатесі: жауап осы құрылғыда сақталды'));setTimeout(renderS,4000)}
+  else toast('Рақмет! Жауабыңыз есепке алынды');
+  $('#svc').value='';rate=0;$$('#svq button').forEach(x=>x.setAttribute('aria-pressed',false));renderS()});
 $('#svres').addEventListener('click',e=>{if(e.target.id==='svclr'){store.set('mk-sv',[]);renderS()}});renderS();
 
+/* ---------- GEOMETRY ---------- */
+const geoPanel=()=>$$('.geo-p').find(p=>!p.hidden)?.dataset.geo;
+$('#geotabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;$$('#geotabs .chip').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.geo-p').forEach(p=>{p.hidden=p.dataset.geo!==b.dataset.t;if(!p.hidden)replay(p)});geoResize()});
+const mkCanvas=(fig,cv)=>{const o={cv,ctx:cv.getContext('2d'),W:0,H:0};o.size=()=>{const r=fig.getBoundingClientRect(),d=devicePixelRatio||1;o.W=r.width;o.H=r.height;if(!o.W)return false;cv.width=o.W*d;cv.height=o.H*d;o.ctx.setTransform(d,0,0,d,0,0);return true};return o};
+const dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+const ang=(a,b,c)=>Math.acos(Math.max(-1,Math.min(1,(b*b+c*c-a*a)/(2*b*c))))*180/Math.PI;
+const label=(ctx,t,x,y,o={})=>{ctx.font=`${o.w||700} ${o.s||14}px Inter,sans-serif`;const w=ctx.measureText(t).width;ctx.fillStyle=o.bg||css('--card');ctx.globalAlpha=.92;ctx.fillRect(x-w/2-5,y-11,w+10,22);ctx.globalAlpha=1;ctx.fillStyle=o.c||css('--ink');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y);ctx.textAlign='left';ctx.textBaseline='alphabetic'};
+
+/* --- triangle --- */
+const T=mkCanvas($('#tfig'),$('#tcv'));let TP={A:[-3,-2],B:[4,-2],C:[-3,2]},tdrag=null;
+const triCalc=(P=TP)=>{const{A,B,C}=P;const a=dist(B,C),b=dist(C,A),c=dist(A,B);const S=Math.abs((B[0]-A[0])*(C[1]-A[1])-(C[0]-A[0])*(B[1]-A[1]))/2;const p=(a+b+c)/2;
+  return {a,b,c,S,P:a+b+c,al:ang(a,b,c),be:ang(b,c,a),ga:ang(c,a,b),R:a*b*c/(4*S),r:S/p}};
+const triType=t=>{const mx=Math.max(t.al,t.be,t.ga);const byA=Math.abs(mx-90)<0.5?'тікбұрышты':mx>90?'доғал бұрышты':'сүйір бұрышты';const e=(x,y)=>Math.abs(x-y)<0.02;
+  const byS=e(t.a,t.b)&&e(t.b,t.c)?'теңқабырғалы':(e(t.a,t.b)||e(t.b,t.c)||e(t.a,t.c))?'теңбүйірлі':'әртүрлі қабырғалы';return `${byS}, ${byA}`};
+const drawTri=()=>{const{ctx,W,H}=T;if(!W)return;ctx.clearRect(0,0,W,H);const s=Math.min(W,H)/14,X=x=>W/2+x*s,Y=y=>H/2-y*s;
+  ctx.strokeStyle=css('--dot');ctx.lineWidth=1;for(let i=-20;i<=20;i++){ctx.beginPath();ctx.moveTo(X(i),0);ctx.lineTo(X(i),H);ctx.stroke();ctx.beginPath();ctx.moveTo(0,Y(i));ctx.lineTo(W,Y(i));ctx.stroke()}
+  const{A,B,C}=TP,t=triCalc(),ink=css('--ink'),pts=[A,B,C].map(p=>[X(p[0]),Y(p[1])]);
+  if($('#tcirc').checked){const d=2*(A[0]*(B[1]-C[1])+B[0]*(C[1]-A[1])+C[0]*(A[1]-B[1]));const sq=p=>p[0]**2+p[1]**2;const ux=(sq(A)*(B[1]-C[1])+sq(B)*(C[1]-A[1])+sq(C)*(A[1]-B[1]))/d,uy=(sq(A)*(C[0]-B[0])+sq(B)*(A[0]-C[0])+sq(C)*(B[0]-A[0]))/d;
+    ctx.strokeStyle=css('--red');ctx.lineWidth=2;ctx.setLineDash([7,5]);ctx.beginPath();ctx.arc(X(ux),Y(uy),t.R*s,0,7);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=css('--red');ctx.beginPath();ctx.arc(X(ux),Y(uy),4,0,7);ctx.fill()}
+  if($('#tinc').checked){const k=t.a+t.b+t.c,ix=(t.a*A[0]+t.b*B[0]+t.c*C[0])/k,iy=(t.a*A[1]+t.b*B[1]+t.c*C[1])/k;ctx.strokeStyle=css('--teal');ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(X(ix),Y(iy),t.r*s,0,7);ctx.stroke()}
+  ctx.globalAlpha=.16;ctx.fillStyle=css('--blue');ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+  if($('#talt').checked){ctx.strokeStyle=css('--blue');ctx.lineWidth=1.6;ctx.setLineDash([5,4]);[[A,B,C],[B,C,A],[C,A,B]].forEach(([P,Q,R])=>{const dx=R[0]-Q[0],dy=R[1]-Q[1],u=((P[0]-Q[0])*dx+(P[1]-Q[1])*dy)/(dx*dx+dy*dy),F=[Q[0]+u*dx,Q[1]+u*dy];ctx.beginPath();ctx.moveTo(X(P[0]),Y(P[1]));ctx.lineTo(X(F[0]),Y(F[1]));ctx.stroke()});ctx.setLineDash([])}
+  ctx.strokeStyle=ink;ctx.lineWidth=3.5;ctx.lineJoin='round';ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.stroke();
+  const angs=[t.al,t.be,t.ga];pts.forEach((p,i)=>{const q=pts[(i+1)%3],r=pts[(i+2)%3];const a1=Math.atan2(q[1]-p[1],q[0]-p[0]),a2=Math.atan2(r[1]-p[1],r[0]-p[0]);let st=a1,en=a2;let df=en-st;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;
+    ctx.strokeStyle=css('--red');ctx.lineWidth=2;if(Math.abs(angs[i]-90)<0.5){const u=[(q[0]-p[0])/Math.hypot(q[0]-p[0],q[1]-p[1]),(q[1]-p[1])/Math.hypot(q[0]-p[0],q[1]-p[1])],v=[(r[0]-p[0])/Math.hypot(r[0]-p[0],r[1]-p[1]),(r[1]-p[1])/Math.hypot(r[0]-p[0],r[1]-p[1])],k=16;ctx.beginPath();ctx.moveTo(p[0]+u[0]*k,p[1]+u[1]*k);ctx.lineTo(p[0]+(u[0]+v[0])*k,p[1]+(u[1]+v[1])*k);ctx.lineTo(p[0]+v[0]*k,p[1]+v[1]*k);ctx.stroke()}
+    else{ctx.beginPath();ctx.arc(p[0],p[1],24,st,st+df,df<0);ctx.stroke()}
+    const mid=st+df/2;label(ctx,fmt(Math.round(angs[i]*10)/10)+'°',p[0]+Math.cos(mid)*50,p[1]+Math.sin(mid)*50,{s:13,c:css('--red')})});
+  const cen=[(pts[0][0]+pts[1][0]+pts[2][0])/3,(pts[0][1]+pts[1][1]+pts[2][1])/3];
+  [['a',1,2,t.a],['b',2,0,t.b],['c',0,1,t.c]].forEach(([n,i,j,v])=>{const m=[(pts[i][0]+pts[j][0])/2,(pts[i][1]+pts[j][1])/2],dx=m[0]-cen[0],dy=m[1]-cen[1],l=Math.hypot(dx,dy)||1;label(ctx,`${n} = ${fmt(Math.round(v*100)/100)}`,m[0]+dx/l*22,m[1]+dy/l*22,{s:14})});
+  ['A','B','C'].forEach((n,i)=>{const p=pts[i],dx=p[0]-cen[0],dy=p[1]-cen[1],l=Math.hypot(dx,dy)||1;ctx.fillStyle='#ffd21f';ctx.strokeStyle='#111';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(p[0],p[1],10,0,7);ctx.fill();ctx.stroke();ctx.font='800 18px Montserrat,sans-serif';ctx.fillStyle=ink;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n,p[0]+dx/l*26,p[1]+dy/l*26);ctx.textAlign='left';ctx.textBaseline='alphabetic'});
+  const r2=x=>fmt(Math.round(x*100)/100);
+  $('#tinfo').innerHTML=[['a = BC',r2(t.a)],['b = CA',r2(t.b)],['c = AB',r2(t.c)],['∠A',r2(t.al)+'°'],['∠B',r2(t.be)+'°'],['∠C',r2(t.ga)+'°'],['Периметр P',r2(t.P)],['Аудан S',r2(t.S)],['Сырттай шеңбер R',r2(t.R)],['Іштей шеңбер r',r2(t.r)]].map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+  const ty=triType(t);let note='Түрі: '+ty+'.';const sides=[t.a,t.b,t.c].sort((x,y)=>x-y);if(ty.includes('тікбұрышты'))note+=` Пифагор: ${r2(sides[0])}² + ${r2(sides[1])}² = ${r2(sides[2])}² ✓`;
+  note+=` Бұрыштар қосындысы: ${fmt(Math.round(t.al+t.be+t.ga))}°.`;$('#tnote').textContent=note};
+const tPx=e=>{const r=T.cv.getBoundingClientRect(),s=Math.min(T.W,T.H)/14;return [(e.clientX-r.left-T.W/2)/s,-(e.clientY-r.top-T.H/2)/s]};
+T.cv.addEventListener('pointerdown',e=>{const p=tPx(e),s=Math.min(T.W,T.H)/14;let best=null,bd=1e9;for(const k of ['A','B','C']){const d=dist(p,TP[k])*s;if(d<bd){bd=d;best=k}}if(bd<30){tdrag=best;T.cv.setPointerCapture(e.pointerId)}});
+T.cv.addEventListener('pointermove',e=>{if(!tdrag)return;const p=tPx(e),lim=[T.W/2/(Math.min(T.W,T.H)/14)-0.5,6.5];const q=[Math.max(-lim[0],Math.min(lim[0],Math.round(p[0]*2)/2)),Math.max(-lim[1],Math.min(lim[1],Math.round(p[1]*2)/2))];const n={...TP,[tdrag]:q};if(triCalc(n).S<0.25)return;TP=n;drawTri()});
+T.cv.addEventListener('pointerup',()=>tdrag=null);T.cv.addEventListener('pointercancel',()=>tdrag=null);
+const TPRE=[['Египет үшбұрышы 3–4–5',{A:[-2,-2],B:[2,-2],C:[-2,1]}],['Теңқабырғалы',{A:[-3,-2],B:[3,-2],C:[0,-2+3*Math.sqrt(3)]}],['Теңбүйірлі',{A:[-3,-2],B:[3,-2],C:[0,3]}],['Доғал бұрышты',{A:[-4,-2],B:[4,-2],C:[-2,0.5]}]];
+$('#tpres').innerHTML=TPRE.map(([n],i)=>`<button class="chip" data-tp="${i}">${n}</button>`).join('');
+$('#tpres').addEventListener('click',e=>{const b=e.target.closest('[data-tp]');if(!b)return;TP=JSON.parse(JSON.stringify(TPRE[b.dataset.tp][1]));drawTri()});
+['#tcirc','#tinc','#talt'].forEach(s=>$(s).addEventListener('change',drawTri));
+
+/* --- circle & sector --- */
+const Cc=mkCanvas($('#cfig'),$('#ccv'));
+const drawCir=()=>{const{ctx,W,H}=Cc;if(!W)return;ctx.clearRect(0,0,W,H);const r=+$('#cr').value,th=+$('#ct').value;$('#cro').textContent=fmt(r);$('#cto').textContent=th;
+  const R=Math.min(W,H)*0.4*r/10,cx=W/2,cy=H/2,a=-th*Math.PI/180;
+  ctx.strokeStyle=css('--dot');ctx.lineWidth=1;for(let x=cx%30;x<W;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=cy%30;y<H;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+  ctx.fillStyle=css('--yel');ctx.globalAlpha=.85;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R,0,a,true);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+  ctx.strokeStyle=css('--ink');ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
+  ctx.strokeStyle=css('--red');ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.arc(cx,cy,R,0,a,true);ctx.stroke();ctx.lineCap='butt';
+  ctx.strokeStyle=css('--blue');ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+R,cy);ctx.moveTo(cx,cy);ctx.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a));ctx.stroke();
+  if(th>0&&th<360){ctx.strokeStyle=css('--teal');ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(cx+R,cy);ctx.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a));ctx.stroke();ctx.setLineDash([])}
+  ctx.fillStyle=css('--ink');ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fill();
+  label(ctx,`r = ${fmt(r)}`,cx+R/2,cy+16,{s:14,c:css('--blue')});label(ctx,`θ = ${th}°`,cx+Math.cos(a/2)*Math.min(60,R*.5),cy+Math.sin(a/2)*Math.min(60,R*.5),{s:13,c:css('--red')});
+  const r2=x=>fmt(Math.round(x*100)/100);
+  $('#cinfo').innerHTML=[['Шеңбер ұзындығы C = 2πr',r2(2*Math.PI*r)],['Дөңгелек ауданы S = πr²',r2(Math.PI*r*r)],['Доға ұзындығы l = πrθ/180',r2(Math.PI*r*th/180)],['Сектор ауданы = πr²θ/360',r2(Math.PI*r*r*th/360)],['Хорда = 2r·sin(θ/2)',r2(2*r*Math.sin(th*Math.PI/360))],['θ радианмен',r2(th*Math.PI/180)]].map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')};
+['#cr','#ct'].forEach(s=>$(s).addEventListener('input',drawCir));
+
+/* --- 3D solids --- */
+const S3=mkCanvas($('#sfig'),$('#scv'));let rx=-0.45,ry=0.6,sdrag=null;
+const SOL={
+ cube:{n:'Куб',d:[['a','Қыры',4]],mesh:([a])=>box(a,a,a),f:([a])=>[['Көлемі V = a³',a**3],['Толық беті S = 6a²',6*a*a],['Диагоналы d = a√3',a*Math.sqrt(3)]],c:'#2b50ff'},
+ box:{n:'Параллелепипед',d:[['a','Ұзындығы',6],['b','Ені',3],['c','Биіктігі',4]],mesh:([a,b,c])=>box(a,c,b),f:([a,b,c])=>[['Көлемі V = abc',a*b*c],['Толық беті S = 2(ab + bc + ac)',2*(a*b+b*c+a*c)],['Диагоналы d = √(a² + b² + c²)',Math.hypot(a,b,c)]],c:'#ff4b33'},
+ cyl:{n:'Цилиндр',d:[['r','Радиусы',3],['h','Биіктігі',6]],mesh:([r,h])=>rev(r,r,h,40),f:([r,h])=>[['Көлемі V = πr²h',Math.PI*r*r*h],['Бүйір беті = 2πrh',2*Math.PI*r*h],['Толық беті S = 2πr(r + h)',2*Math.PI*r*(r+h)]],c:'#00a88f'},
+ cone:{n:'Конус',d:[['r','Радиусы',3],['h','Биіктігі',6]],mesh:([r,h])=>rev(r,0,h,40),f:([r,h])=>{const l=Math.hypot(r,h);return [['Жасаушысы l = √(r² + h²)',l],['Көлемі V = πr²h/3',Math.PI*r*r*h/3],['Толық беті S = πr(r + l)',Math.PI*r*(r+l)]]},c:'#ffd21f'},
+ sph:{n:'Шар',d:[['r','Радиусы',4]],mesh:([r])=>sphere(r),f:([r])=>[['Көлемі V = 4πr³/3',4/3*Math.PI*r**3],['Беті S = 4πr²',4*Math.PI*r*r],['Диаметрі d = 2r',2*r]],c:'#2b50ff'},
+ pyr:{n:'Пирамида',d:[['a','Табан қыры',5],['h','Биіктігі',5]],mesh:([a,h])=>pyr(a,h),f:([a,h])=>{const m=Math.hypot(h,a/2);return [['Апофемасы m = √(h² + (a/2)²)',m],['Көлемі V = a²h/3',a*a*h/3],['Толық беті S = a² + 2am',a*a+2*a*m]]},c:'#ff4b33'}};
+let sk='cube',sv={};
+function box(a,h,b){const x=a/2,y=h/2,z=b/2;const v=[[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]];return {v,f:[[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[1,2,6,5],[0,3,7,4]],edges:true}}
+function rev(r1,r2,h,n){const v=[],f=[];for(let i=0;i<n;i++){const t=i/n*2*Math.PI;v.push([r1*Math.cos(t),-h/2,r1*Math.sin(t)]);v.push([Math.max(r2,1e-4)*Math.cos(t),h/2,Math.max(r2,1e-4)*Math.sin(t)])}
+  for(let i=0;i<n;i++){const j=(i+1)%n;f.push([2*i,2*j,2*j+1,2*i+1])}f.push([...Array(n)].map((_,i)=>2*i));if(r2>0)f.push([...Array(n)].map((_,i)=>2*i+1));return {v,f,edges:false,rim:n}}
+function sphere(r){const v=[],f=[],la=14,lo=28;for(let i=0;i<=la;i++){const p=i/la*Math.PI;for(let j=0;j<lo;j++){const t=j/lo*2*Math.PI;v.push([r*Math.sin(p)*Math.cos(t),r*Math.cos(p),r*Math.sin(p)*Math.sin(t)])}}
+  for(let i=0;i<la;i++)for(let j=0;j<lo;j++){const a=i*lo+j,b=i*lo+(j+1)%lo,c=(i+1)*lo+(j+1)%lo,d=(i+1)*lo+j;f.push([a,b,c,d])}return {v,f,edges:false}}
+function pyr(a,h){const x=a/2;return {v:[[-x,-h/2,-x],[x,-h/2,-x],[x,-h/2,x],[-x,-h/2,x],[0,h/2,0]],f:[[0,1,2,3],[0,1,4],[1,2,4],[2,3,4],[3,0,4]],edges:true}}
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const drawSol=()=>{const{ctx,W,H}=S3;if(!W)return;ctx.clearRect(0,0,W,H);const S=SOL[sk],vals=S.d.map(d=>sv[d[0]]),m=S.mesh(vals);
+  const ext=Math.max(...m.v.map(p=>Math.hypot(...p)))||1,sc=Math.min(W,H)*0.36/ext;
+  const cx=Math.cos(rx),sx=Math.sin(rx),cy=Math.cos(ry),sy=Math.sin(ry);
+  const R=m.v.map(([x,y,z])=>{const x1=x*cy-z*sy,z1=x*sy+z*cy;const y2=y*cx-z1*sx,z2=y*sx+z1*cx;return [x1,y2,z2]});
+  const P=R.map(([x,y,z])=>{const k=9/(9+z/ext*2.2);return [W/2+x*sc*k,H/2-y*sc*k]});
+  const cen=R.reduce((s,p)=>[s[0]+p[0],s[1]+p[1],s[2]+p[2]],[0,0,0]).map(t=>t/R.length);
+  const cross=(a,b,c)=>[(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]),(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]),(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])];
+  const faces=m.f.map(f=>{let n=cross(R[f[0]],R[f[1]],R[f[2]]);if(Math.hypot(...n)<1e-9&&f.length>3)n=cross(R[f[0]],R[f[2]],R[f[3]]);
+    const fc=f.reduce((s,i)=>[s[0]+R[i][0],s[1]+R[i][1],s[2]+R[i][2]],[0,0,0]).map(t=>t/f.length);if(n[0]*(fc[0]-cen[0])+n[1]*(fc[1]-cen[1])+n[2]*(fc[2]-cen[2])<0)n=n.map(t=>-t);const l=Math.hypot(...n)||1;return {f,n:n.map(t=>t/l),z:fc[2]}});
+  const base=hex2rgb(S.c),light=[-0.4,0.6,-0.7],ll=Math.hypot(...light);
+  faces.filter(o=>o.n[2]<0.02).sort((a,b)=>b.z-a.z).forEach(o=>{const d=Math.max(0,(o.n[0]*light[0]+o.n[1]*light[1]+o.n[2]*light[2])/ll),k=0.5+0.5*d,col=`rgb(${base.map(c=>Math.min(255,Math.round(c*k+70*d*d))).join(',')})`;
+    ctx.fillStyle=col;ctx.beginPath();o.f.forEach((i,j)=>j?ctx.lineTo(...P[i]):ctx.moveTo(...P[i]));ctx.closePath();ctx.fill();
+    ctx.strokeStyle=m.edges?'#111':col;ctx.lineWidth=m.edges?3:1.2;ctx.lineJoin='round';ctx.stroke()});
+  if(m.rim){ctx.strokeStyle='#111';ctx.lineWidth=2.5;[0,1].forEach(o=>{ctx.beginPath();for(let i=0;i<=m.rim;i++){const p=P[2*(i%m.rim)+o];i?ctx.lineTo(...p):ctx.moveTo(...p)}ctx.stroke()})}
+  const r2=x=>fmt(Math.round(x*100)/100);$('#sinfo').innerHTML=S.f(vals).map(([k,v])=>`<tr><td>${k}</td><td>${r2(v)}</td></tr>`).join('')};
+const setSolid=k=>{sk=k;sv={};SOL[k].d.forEach(d=>sv[d[0]]=d[2]);$$('#spres .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));
+  $('#sdims').innerHTML=SOL[k].d.map(([v,l,x])=>`<div class="dim"><b>${v}</b><input type="range" min="1" max="10" step="0.5" value="${x}" data-v="${v}" aria-label="${l}"><output>${x}</output></div>`).join('');drawSol()};
+$('#spres').innerHTML=Object.entries(SOL).map(([k,o])=>`<button class="chip" data-s="${k}" aria-pressed="false">${o.n}</button>`).join('');
+$('#spres').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)setSolid(b.dataset.s)});
+$('#sdims').addEventListener('input',e=>{const i=e.target.closest('[data-v]');if(!i)return;sv[i.dataset.v]=+i.value;i.nextElementSibling.textContent=fmt(+i.value);drawSol()});
+S3.cv.addEventListener('pointerdown',e=>{sdrag={x:e.clientX,y:e.clientY,rx,ry};S3.cv.setPointerCapture(e.pointerId)});
+S3.cv.addEventListener('pointermove',e=>{if(!sdrag)return;ry=sdrag.ry+(e.clientX-sdrag.x)*0.01;rx=Math.max(-1.5,Math.min(1.5,sdrag.rx+(e.clientY-sdrag.y)*0.01));drawSol()});
+S3.cv.addEventListener('pointerup',()=>sdrag=null);S3.cv.addEventListener('pointercancel',()=>sdrag=null);
+setSolid('cube');
+const spin=()=>{if(!$('[data-page=geometry]').hidden&&geoPanel()==='s3d'&&$('#srot').checked&&!sdrag&&!calm()){ry+=0.008;drawSol()}requestAnimationFrame(spin)};requestAnimationFrame(spin);
+const geoResize=()=>{if(T.size())drawTri();if(Cc.size())drawCir();if(S3.size())drawSol()};
+['#tfig','#cfig','#sfig'].forEach(s=>new ResizeObserver(geoResize).observe($(s)));
+
+/* ---------- QUIZ (оқушыларға тест) ---------- */
+$('#qt').innerHTML=Object.entries(WS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+let qlv=0,qcount=10,Q=null,qtimer=null;
+chipGroup('#ql',v=>qlv=v);chipGroup('#qn',v=>qcount=v);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const buildQuiz=(k,lv,n,seed)=>{const items=genWS(k,lv,n,seed),pool=genWS(k,lv,60,seed+7).map(x=>x.a);
+  return items.map(it=>{const wrong=shuffle([...new Set(pool.filter(a=>a!==it.a))]).slice(0,3);let extra=1;while(wrong.length<3){const alt=`${it.a} `.replace(/-?\d+/,m=>String(+m+extra));if(alt.trim()!==it.a&&!wrong.includes(alt.trim()))wrong.push(alt.trim());extra++}
+    return {q:it.q,a:it.a,opts:shuffle([it.a,...wrong])}})};
+const mmss=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+const qEmpty=()=>{$('#qbox').innerHTML=`<div class="qempty"><svg viewBox="0 0 140 140" aria-hidden="true"><circle class="pul" cx="70" cy="70" r="56" fill="#ffd21f" stroke="#111" stroke-width="4"/><text x="70" y="88" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="52" fill="#111">?</text></svg><h3 style="font-size:24px;margin-bottom:8px">Дайынсың ба?</h3><p class="lead" style="font-size:16px;margin:0 auto">Сол жақта тақырып, деңгей және сұрақ санын таңдап, «Тестті бастау» батырмасын бас. Жауапты тінтуірмен немесе 1–4 пернелерімен таңдауға болады.</p></div>`};
+const qShow=()=>{const it=Q.items[Q.i],L='ABCD';
+  $('#qbox').innerHTML=`<div class="qtop"><span>${Q.i+1} / ${Q.items.length}</span><span>${esc(WS[Q.k].n)} · ${['А','В','С'][Q.lv]}</span><span id="qtime">${mmss(Math.round((Date.now()-Q.t0)/1000))}</span><span>Ұпай: ${Q.score}</span></div>
+  <div class="qbar"><i style="width:${Q.i/Q.items.length*100}%"></i></div>
+  <p class="qq">${WS[Q.k].h}:</p><div class="qx" style="animation:rise .4s both">${it.q}</div>
+  <div class="qopts">${it.opts.map((o,j)=>`<button class="qo" data-o="${j}" style="animation:rise .4s ${j*60}ms both"><i>${L[j]}</i><span>${o}</span></button>`).join('')}</div><div id="qfb"></div><div class="qnext"></div>`};
+const qAnswer=j=>{const it=Q.items[Q.i];if(Q.done[Q.i]!==undefined)return;const pick=it.opts[j],ok=pick===it.a;Q.done[Q.i]=pick;if(ok)Q.score++;
+  $$('.qo').forEach((b,x)=>{b.disabled=true;if(it.opts[x]===it.a)b.classList.add('right');else if(x===j)b.classList.add('wrong')});
+  $('#qfb').innerHTML=`<div class="qfb ${ok?'ok':'no'}">${ok?'Дұрыс! Жарайсың.':'Қате. Дұрыс жауабы: '+it.a}</div>`;
+  $('.qtop span:last-child').textContent='Ұпай: '+Q.score;
+  const last=Q.i===Q.items.length-1;$('.qnext').innerHTML=`<button class="btn b" id="qgo">${last?'Нәтижені көру':'Келесі сұрақ →'}</button>`;$('#qgo').focus()};
+const qFinish=()=>{clearInterval(qtimer);const n=Q.items.length,pc=Math.round(Q.score/n*100),sec=Math.round((Date.now()-Q.t0)/1000),grade=pc>=85?5:pc>=65?4:pc>=45?3:2;
+  const C=2*Math.PI*62,col=grade>=4?'#00a88f':grade===3?'#ffd21f':'#ff4b33';
+  const mist=Q.items.map((it,i)=>({it,i,a:Q.done[i]})).filter(x=>x.a!==x.it.a);
+  $('#qbox').innerHTML=`<div class="qres"><svg class="ring" width="160" height="160" viewBox="0 0 160 160" aria-label="Нәтиже ${pc}%"><circle cx="80" cy="80" r="62" fill="none" stroke="var(--soft)" stroke-width="16"/><circle class="v" cx="80" cy="80" r="62" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 80 80)"/><text x="80" y="90" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="34" fill="currentColor">${pc}%</text></svg>
+  <h3>${Q.score} / ${n} дұрыс жауап</h3><p class="grade">Бағаң: ${grade} · Уақыт: ${mmss(sec)}</p>
+  ${mist.length?`<h4 style="margin:6px 0 4px">Қателермен жұмыс</h4><div class="mist">${mist.map(x=>`<div><b>${x.i+1}-сұрақ · сенің жауабың: ${x.a}</b>${x.it.q} → <span style="color:var(--teal);font-weight:700">${x.it.a}</span></div>`).join('')}</div>`:'<p style="text-align:center;font-weight:700">Бірде-бір қате жоқ — керемет!</p>'}
+  <div class="qnext" style="justify-content:center;gap:10px;flex-wrap:wrap"><button class="btn r" id="qagain">↻ Қайта бастау</button><button class="btn" id="qnew">Басқа тақырып</button></div></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const v=$('.ring .v');if(v)v.style.strokeDashoffset=C*(1-pc/100)}));
+  if(grade===5&&!calm())for(let i=0;i<46;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ffd21f','#2b50ff','#ff4b33','#00a88f'][i%4];c.style.animationDelay=Math.random()*0.5+'s';c.style.borderRadius=i%3?'2px':'50%';document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}
+  const h=store.get('mk-quiz',[]);h.unshift({d:new Date().toLocaleDateString('kk-KZ'),t:WS[Q.k].n,l:['А','В','С'][Q.lv],s:Q.score,n,g:grade});store.set('mk-quiz',h.slice(0,8));qHist();Q=null};
+const qHist=()=>{const h=store.get('mk-quiz',[]);$('#qhist').innerHTML=h.length?`<table class="gtab"><tr><th>Тақырып</th><th>Нәтиже</th><th>Баға</th></tr>${h.map(x=>`<tr><td>${esc(x.t)} · ${esc(x.l)}</td><td>${x.s}/${x.n}</td><td>${x.g}</td></tr>`).join('')}</table>`:'<p style="font-size:14px;color:var(--mute)">Әзірге тест тапсырылған жоқ.</p>'};
+const qStart=()=>{const k=$('#qt').value;Q={k,lv:qlv,items:buildQuiz(k,qlv,qcount,Math.floor(Math.random()*1e6)),i:0,score:0,done:[],t0:Date.now()};clearInterval(qtimer);qtimer=setInterval(()=>{const t=$('#qtime');if(t&&Q)t.textContent=mmss(Math.round((Date.now()-Q.t0)/1000))},1000);qShow();replay($('#qbox'))};
+$('#qstart').onclick=qStart;
+$('#qbox').addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(o&&Q){qAnswer(+o.dataset.o);return}
+  if(e.target.id==='qgo'&&Q){if(Q.i<Q.items.length-1){Q.i++;qShow()}else qFinish()}
+  if(e.target.id==='qagain')qStart();if(e.target.id==='qnew'){qEmpty();$('#qt').focus()}});
+addEventListener('keydown',e=>{if(!Q||$('[data-page=quiz]').hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;const n='1234'.indexOf(e.key);if(n>=0&&Q.done[Q.i]===undefined){e.preventDefault();qAnswer(n)}});
+qEmpty();qHist();
+
 /* ---------- ROUTER ---------- */
-const PAGES=['home','graph','formulas','guides','plans','sheets','about'];
-const TITLES={home:'МатКөмекші — мұғалім көмекшісі',graph:'Графиктер · МатКөмекші',formulas:'Формулалар · МатКөмекші',guides:'Нұсқаулықтар · МатКөмекші',plans:'Сабақ жоспарлары · МатКөмекші',sheets:'Үлестірме · МатКөмекші',about:'Жоба туралы · МатКөмекші'};
+const PAGES=['home','graph','geometry','formulas','guides','plans','sheets','quiz','about'];
+const TITLES={home:'МатКөмекші — мұғалім көмекшісі',graph:'Графиктер · МатКөмекші',geometry:'Геометрия · МатКөмекші',quiz:'Тест · МатКөмекші',formulas:'Формулалар · МатКөмекші',guides:'Нұсқаулықтар · МатКөмекші',plans:'Сабақ жоспарлары · МатКөмекші',sheets:'Үлестірме · МатКөмекші',about:'Жоба туралы · МатКөмекші'};
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.06});
 const moveInd=()=>{const a=$('#links a.on'),ind=$('#ind');if(!a||!a.offsetWidth){ind.style.width='0';return}ind.style.left=a.offsetLeft+'px';ind.style.width=a.offsetWidth+'px'};
 const route=()=>{let h=location.hash.slice(1);if(!PAGES.includes(h))h='home';
   $$('[data-page]').forEach(p=>{const on=p.dataset.page===h;p.hidden=!on;p.classList.remove('enter');if(on){void p.offsetWidth;p.classList.add('enter');p.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el))}});
   $$('#links a,#dlinks a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));moveInd();
   document.title=TITLES[h];window.scrollTo(0,0);$('#drawer').classList.remove('on');
-  if(h==='home')countUp();if(h==='graph'){resize();animate()}};
+  if(h==='home')countUp();if(h==='graph'){resize();animate()}if(h==='geometry')geoResize()};
 addEventListener('hashchange',route);addEventListener('resize',moveInd);document.fonts?.ready.then(moveInd);
 route();
 
@@ -334,7 +519,7 @@ $$('#accp input').forEach(i=>{i.checked=!!am[i.dataset.m];document.documentEleme
 $('#accb').onclick=e=>{e.stopPropagation();const o=$('#accp').classList.toggle('on');$('#accb').setAttribute('aria-expanded',o)};
 document.addEventListener('click',e=>{if(!e.target.closest('#accp,#accb'))$('#accp').classList.remove('on')});
 const go=(h,fn)=>()=>{if(location.hash!=='#'+h)location.hash=h;else route();if(fn)setTimeout(fn,60)};
-const IDX=[...[['Басты бет','home'],['Функция графиктері','graph'],['Формулалар анықтамалығы','formulas'],['Есеп шығару нұсқаулықтары','guides'],['Сабақ жоспарлары','plans'],['Үлестірме генераторы','sheets'],['Жоба туралы, ЖИ декларациясы, автотест','about']].map(([l,h])=>({l,sub:'Бет',go:go(h)})),
+const IDX=[...[['Басты бет','home'],['Функция графиктері','graph'],['Геометрия: үшбұрыш, шеңбер, 3D денелер','geometry'],['Оқушыларға тест','quiz'],['Формулалар анықтамалығы','formulas'],['Есеп шығару нұсқаулықтары','guides'],['Сабақ жоспарлары','plans'],['Үлестірме генераторы','sheets'],['Жоба туралы, ЖИ декларациясы, автотест','about']].map(([l,h])=>({l,sub:'Бет',go:go(h)})),
   ...FORM.map((f,i)=>({l:f.n,sub:'Формула · '+CATS[f.c],k:f.p,go:go('formulas',()=>{fcat='all';$$('#fcats .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c==='all'));$('#fq').value='';renderF(false);const el=$('#fc'+i);el.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')})})),
   ...GUIDES.map((g,i)=>({l:g.n,sub:'Нұсқаулық',go:go('guides',()=>$$('#gtabs .chip')[i].click())})),
   ...PLANS.map((p,i)=>({l:p.t,sub:`Сабақ жоспары · ${p.g}-сынып`,go:go('plans',()=>{$('#pg').value=i;renderP(1)})})),
